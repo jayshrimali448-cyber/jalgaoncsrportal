@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ImpactStoriesIndexRouteImport } from './routes/impact-stories.index'
+import { Route as ImpactStoriesStoryIdRouteImport } from './routes/impact-stories.$storyId'
+import { Route as OpportunitiesIndexRouteImport } from './routes/opportunities.index'
+import { Route as OpportunitiesOppIdRouteImport } from './routes/opportunities.$oppId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactStoriesIndexRoute = ImpactStoriesIndexRouteImport.update({
+  id: '/impact-stories/',
+  path: '/impact-stories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactStoriesStoryIdRoute = ImpactStoriesStoryIdRouteImport.update({
+  id: '/impact-stories/$storyId',
+  path: '/impact-stories/$storyId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesIndexRoute = OpportunitiesIndexRouteImport.update({
+  id: '/opportunities/',
+  path: '/opportunities/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesOppIdRoute = OpportunitiesOppIdRouteImport.update({
+  id: '/opportunities/$oppId',
+  path: '/opportunities/$oppId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
+  '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/impact-stories/': typeof ImpactStoriesIndexRoute
+  '/opportunities/': typeof OpportunitiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
+  '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/impact-stories': typeof ImpactStoriesIndexRoute
+  '/opportunities': typeof OpportunitiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
+  '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/impact-stories/': typeof ImpactStoriesIndexRoute
+  '/opportunities/': typeof OpportunitiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/how-it-works'
+    | '/privacy'
+    | '/terms'
+    | '/impact-stories/$storyId'
+    | '/opportunities/$oppId'
+    | '/impact-stories/'
+    | '/opportunities/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/how-it-works'
+    | '/privacy'
+    | '/terms'
+    | '/impact-stories/$storyId'
+    | '/opportunities/$oppId'
+    | '/impact-stories'
+    | '/opportunities'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/how-it-works'
+    | '/privacy'
+    | '/terms'
+    | '/impact-stories/$storyId'
+    | '/opportunities/$oppId'
+    | '/impact-stories/'
+    | '/opportunities/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
+  ImpactStoriesStoryIdRoute: typeof ImpactStoriesStoryIdRoute
+  OpportunitiesOppIdRoute: typeof OpportunitiesOppIdRoute
+  ImpactStoriesIndexRoute: typeof ImpactStoriesIndexRoute
+  OpportunitiesIndexRoute: typeof OpportunitiesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact-stories/': {
+      id: '/impact-stories/'
+      path: '/impact-stories'
+      fullPath: '/impact-stories/'
+      preLoaderRoute: typeof ImpactStoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact-stories/$storyId': {
+      id: '/impact-stories/$storyId'
+      path: '/impact-stories/$storyId'
+      fullPath: '/impact-stories/$storyId'
+      preLoaderRoute: typeof ImpactStoriesStoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities/': {
+      id: '/opportunities/'
+      path: '/opportunities'
+      fullPath: '/opportunities/'
+      preLoaderRoute: typeof OpportunitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities/$oppId': {
+      id: '/opportunities/$oppId'
+      path: '/opportunities/$oppId'
+      fullPath: '/opportunities/$oppId'
+      preLoaderRoute: typeof OpportunitiesOppIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
+  ImpactStoriesStoryIdRoute: ImpactStoriesStoryIdRoute,
+  OpportunitiesOppIdRoute: OpportunitiesOppIdRoute,
+  ImpactStoriesIndexRoute: ImpactStoriesIndexRoute,
+  OpportunitiesIndexRoute: OpportunitiesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
