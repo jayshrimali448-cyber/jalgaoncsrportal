@@ -21,13 +21,42 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReceiverRouteImport } from './routes/receiver'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AccountHelpRouteImport } from './routes/account.help'
+import { Route as AccountNotificationsRouteImport } from './routes/account.notifications'
+import { Route as AccountProfileRouteImport } from './routes/account.profile'
+import { Route as AccountReportsRouteImport } from './routes/account.reports'
+import { Route as AccountSettingsRouteImport } from './routes/account.settings'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAuditRouteImport } from './routes/admin.audit'
+import { Route as AdminDocumentsRouteImport } from './routes/admin.documents'
+import { Route as AdminDonorsRouteImport } from './routes/admin.donors'
+import { Route as AdminHelpRouteImport } from './routes/admin.help'
+import { Route as AdminOpportunitiesRouteImport } from './routes/admin.opportunities'
+import { Route as AdminReceiversRouteImport } from './routes/admin.receivers'
+import { Route as AdminStoriesRouteImport } from './routes/admin.stories'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as DonorIndexRouteImport } from './routes/donor.index'
+import { Route as DonorOpportunityFormRouteImport } from './routes/donor.opportunity-form'
+import { Route as DonorReceiversRouteImport } from './routes/donor.receivers'
 import { Route as ImpactStoriesIndexRouteImport } from './routes/impact-stories.index'
 import { Route as ImpactStoriesStoryIdRouteImport } from './routes/impact-stories.$storyId'
 import { Route as OpportunitiesIndexRouteImport } from './routes/opportunities.index'
 import { Route as OpportunitiesOppIdRouteImport } from './routes/opportunities.$oppId'
+import { Route as ReceiverIndexRouteImport } from './routes/receiver.index'
+import { Route as ReceiverApplicationsRouteImport } from './routes/receiver.applications'
+import { Route as ReceiverDocumentsRouteImport } from './routes/receiver.documents'
+import { Route as ReceiverExpensesRouteImport } from './routes/receiver.expenses'
+import { Route as ReceiverMilestonesRouteImport } from './routes/receiver.milestones'
+import { Route as ReceiverRecommendedRouteImport } from './routes/receiver.recommended'
+import { Route as AccountProjectsIndexRouteImport } from './routes/account.projects.index'
+import { Route as AccountProjectsProjectIdRouteImport } from './routes/account.projects.$projectId'
+import { Route as DonorApplicationsIndexRouteImport } from './routes/donor.applications.index'
+import { Route as DonorApplicationsAppIdRouteImport } from './routes/donor.applications.$appId'
 import { Route as DonorOpportunitiesIndexRouteImport } from './routes/donor.opportunities.index'
 import { Route as DonorOpportunitiesOppIdRouteImport } from './routes/donor.opportunities.$oppId'
+import { Route as ReceiverApplyOppIdRouteImport } from './routes/receiver.apply.$oppId'
+import { Route as ReceiverOpportunitiesIndexRouteImport } from './routes/receiver.opportunities.index'
+import { Route as ReceiverOpportunitiesOppIdRouteImport } from './routes/receiver.opportunities.$oppId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -89,9 +118,89 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountHelpRoute = AccountHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountNotificationsRoute = AccountNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountProfileRoute = AccountProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountReportsRoute = AccountReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountSettingsRoute = AccountSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDocumentsRoute = AdminDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDonorsRoute = AdminDonorsRouteImport.update({
+  id: '/donors',
+  path: '/donors',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminHelpRoute = AdminHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOpportunitiesRoute = AdminOpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReceiversRoute = AdminReceiversRouteImport.update({
+  id: '/receivers',
+  path: '/receivers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStoriesRoute = AdminStoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
 const DonorIndexRoute = DonorIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DonorRoute,
+} as any)
+const DonorOpportunityFormRoute = DonorOpportunityFormRouteImport.update({
+  id: '/opportunity-form',
+  path: '/opportunity-form',
+  getParentRoute: () => DonorRoute,
+} as any)
+const DonorReceiversRoute = DonorReceiversRouteImport.update({
+  id: '/receivers',
+  path: '/receivers',
   getParentRoute: () => DonorRoute,
 } as any)
 const ImpactStoriesIndexRoute = ImpactStoriesIndexRouteImport.update({
@@ -114,6 +223,57 @@ const OpportunitiesOppIdRoute = OpportunitiesOppIdRouteImport.update({
   path: '/opportunities/$oppId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReceiverIndexRoute = ReceiverIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ReceiverRoute,
+} as any)
+const ReceiverApplicationsRoute = ReceiverApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => ReceiverRoute,
+} as any)
+const ReceiverDocumentsRoute = ReceiverDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => ReceiverRoute,
+} as any)
+const ReceiverExpensesRoute = ReceiverExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => ReceiverRoute,
+} as any)
+const ReceiverMilestonesRoute = ReceiverMilestonesRouteImport.update({
+  id: '/milestones',
+  path: '/milestones',
+  getParentRoute: () => ReceiverRoute,
+} as any)
+const ReceiverRecommendedRoute = ReceiverRecommendedRouteImport.update({
+  id: '/recommended',
+  path: '/recommended',
+  getParentRoute: () => ReceiverRoute,
+} as any)
+const AccountProjectsIndexRoute = AccountProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountProjectsProjectIdRoute =
+  AccountProjectsProjectIdRouteImport.update({
+    id: '/projects/$projectId',
+    path: '/projects/$projectId',
+    getParentRoute: () => AccountRoute,
+  } as any)
+const DonorApplicationsIndexRoute = DonorApplicationsIndexRouteImport.update({
+  id: '/applications/',
+  path: '/applications/',
+  getParentRoute: () => DonorRoute,
+} as any)
+const DonorApplicationsAppIdRoute = DonorApplicationsAppIdRouteImport.update({
+  id: '/applications/$appId',
+  path: '/applications/$appId',
+  getParentRoute: () => DonorRoute,
+} as any)
 const DonorOpportunitiesIndexRoute = DonorOpportunitiesIndexRouteImport.update({
   id: '/opportunities/',
   path: '/opportunities/',
@@ -124,69 +284,171 @@ const DonorOpportunitiesOppIdRoute = DonorOpportunitiesOppIdRouteImport.update({
   path: '/opportunities/$oppId',
   getParentRoute: () => DonorRoute,
 } as any)
+const ReceiverApplyOppIdRoute = ReceiverApplyOppIdRouteImport.update({
+  id: '/apply/$oppId',
+  path: '/apply/$oppId',
+  getParentRoute: () => ReceiverRoute,
+} as any)
+const ReceiverOpportunitiesIndexRoute =
+  ReceiverOpportunitiesIndexRouteImport.update({
+    id: '/opportunities/',
+    path: '/opportunities/',
+    getParentRoute: () => ReceiverRoute,
+  } as any)
+const ReceiverOpportunitiesOppIdRoute =
+  ReceiverOpportunitiesOppIdRouteImport.update({
+    id: '/opportunities/$oppId',
+    path: '/opportunities/$oppId',
+    getParentRoute: () => ReceiverRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
+  '/account': typeof AccountRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/donor': typeof DonorRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/receiver': typeof ReceiverRoute
+  '/receiver': typeof ReceiverRouteWithChildren
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
+  '/account/help': typeof AccountHelpRoute
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reports': typeof AccountReportsRoute
+  '/account/settings': typeof AccountSettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/documents': typeof AdminDocumentsRoute
+  '/admin/donors': typeof AdminDonorsRoute
+  '/admin/help': typeof AdminHelpRoute
+  '/admin/opportunities': typeof AdminOpportunitiesRoute
+  '/admin/receivers': typeof AdminReceiversRoute
+  '/admin/stories': typeof AdminStoriesRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/donor/opportunity-form': typeof DonorOpportunityFormRoute
+  '/donor/receivers': typeof DonorReceiversRoute
   '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
   '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/receiver/applications': typeof ReceiverApplicationsRoute
+  '/receiver/documents': typeof ReceiverDocumentsRoute
+  '/receiver/expenses': typeof ReceiverExpensesRoute
+  '/receiver/milestones': typeof ReceiverMilestonesRoute
+  '/receiver/recommended': typeof ReceiverRecommendedRoute
+  '/admin/': typeof AdminIndexRoute
   '/donor/': typeof DonorIndexRoute
   '/impact-stories/': typeof ImpactStoriesIndexRoute
   '/opportunities/': typeof OpportunitiesIndexRoute
+  '/receiver/': typeof ReceiverIndexRoute
+  '/account/projects/$projectId': typeof AccountProjectsProjectIdRoute
+  '/donor/applications/$appId': typeof DonorApplicationsAppIdRoute
   '/donor/opportunities/$oppId': typeof DonorOpportunitiesOppIdRoute
+  '/receiver/apply/$oppId': typeof ReceiverApplyOppIdRoute
+  '/receiver/opportunities/$oppId': typeof ReceiverOpportunitiesOppIdRoute
+  '/account/projects/': typeof AccountProjectsIndexRoute
+  '/donor/applications/': typeof DonorApplicationsIndexRoute
   '/donor/opportunities/': typeof DonorOpportunitiesIndexRoute
+  '/receiver/opportunities/': typeof ReceiverOpportunitiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
+  '/account': typeof AccountRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/receiver': typeof ReceiverRoute
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
+  '/account/help': typeof AccountHelpRoute
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reports': typeof AccountReportsRoute
+  '/account/settings': typeof AccountSettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/documents': typeof AdminDocumentsRoute
+  '/admin/donors': typeof AdminDonorsRoute
+  '/admin/help': typeof AdminHelpRoute
+  '/admin/opportunities': typeof AdminOpportunitiesRoute
+  '/admin/receivers': typeof AdminReceiversRoute
+  '/admin/stories': typeof AdminStoriesRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/donor/opportunity-form': typeof DonorOpportunityFormRoute
+  '/donor/receivers': typeof DonorReceiversRoute
   '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
   '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/receiver/applications': typeof ReceiverApplicationsRoute
+  '/receiver/documents': typeof ReceiverDocumentsRoute
+  '/receiver/expenses': typeof ReceiverExpensesRoute
+  '/receiver/milestones': typeof ReceiverMilestonesRoute
+  '/receiver/recommended': typeof ReceiverRecommendedRoute
+  '/admin': typeof AdminIndexRoute
   '/donor': typeof DonorIndexRoute
   '/impact-stories': typeof ImpactStoriesIndexRoute
   '/opportunities': typeof OpportunitiesIndexRoute
+  '/receiver': typeof ReceiverIndexRoute
+  '/account/projects/$projectId': typeof AccountProjectsProjectIdRoute
+  '/donor/applications/$appId': typeof DonorApplicationsAppIdRoute
   '/donor/opportunities/$oppId': typeof DonorOpportunitiesOppIdRoute
+  '/receiver/apply/$oppId': typeof ReceiverApplyOppIdRoute
+  '/receiver/opportunities/$oppId': typeof ReceiverOpportunitiesOppIdRoute
+  '/account/projects': typeof AccountProjectsIndexRoute
+  '/donor/applications': typeof DonorApplicationsIndexRoute
   '/donor/opportunities': typeof DonorOpportunitiesIndexRoute
+  '/receiver/opportunities': typeof ReceiverOpportunitiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
+  '/account': typeof AccountRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/donor': typeof DonorRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/receiver': typeof ReceiverRoute
+  '/receiver': typeof ReceiverRouteWithChildren
   '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
+  '/account/help': typeof AccountHelpRoute
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reports': typeof AccountReportsRoute
+  '/account/settings': typeof AccountSettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/documents': typeof AdminDocumentsRoute
+  '/admin/donors': typeof AdminDonorsRoute
+  '/admin/help': typeof AdminHelpRoute
+  '/admin/opportunities': typeof AdminOpportunitiesRoute
+  '/admin/receivers': typeof AdminReceiversRoute
+  '/admin/stories': typeof AdminStoriesRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/donor/opportunity-form': typeof DonorOpportunityFormRoute
+  '/donor/receivers': typeof DonorReceiversRoute
   '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
   '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/receiver/applications': typeof ReceiverApplicationsRoute
+  '/receiver/documents': typeof ReceiverDocumentsRoute
+  '/receiver/expenses': typeof ReceiverExpensesRoute
+  '/receiver/milestones': typeof ReceiverMilestonesRoute
+  '/receiver/recommended': typeof ReceiverRecommendedRoute
+  '/admin/': typeof AdminIndexRoute
   '/donor/': typeof DonorIndexRoute
   '/impact-stories/': typeof ImpactStoriesIndexRoute
   '/opportunities/': typeof OpportunitiesIndexRoute
+  '/receiver/': typeof ReceiverIndexRoute
+  '/account/projects/$projectId': typeof AccountProjectsProjectIdRoute
+  '/donor/applications/$appId': typeof DonorApplicationsAppIdRoute
   '/donor/opportunities/$oppId': typeof DonorOpportunitiesOppIdRoute
+  '/receiver/apply/$oppId': typeof ReceiverApplyOppIdRoute
+  '/receiver/opportunities/$oppId': typeof ReceiverOpportunitiesOppIdRoute
+  '/account/projects/': typeof AccountProjectsIndexRoute
+  '/donor/applications/': typeof DonorApplicationsIndexRoute
   '/donor/opportunities/': typeof DonorOpportunitiesIndexRoute
+  '/receiver/opportunities/': typeof ReceiverOpportunitiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -203,33 +465,89 @@ export interface FileRouteTypes {
     | '/receiver'
     | '/register'
     | '/terms'
+    | '/account/help'
+    | '/account/notifications'
+    | '/account/profile'
+    | '/account/reports'
+    | '/account/settings'
+    | '/admin/audit'
+    | '/admin/documents'
+    | '/admin/donors'
+    | '/admin/help'
+    | '/admin/opportunities'
+    | '/admin/receivers'
+    | '/admin/stories'
+    | '/admin/users'
+    | '/donor/opportunity-form'
+    | '/donor/receivers'
     | '/impact-stories/$storyId'
     | '/opportunities/$oppId'
+    | '/receiver/applications'
+    | '/receiver/documents'
+    | '/receiver/expenses'
+    | '/receiver/milestones'
+    | '/receiver/recommended'
+    | '/admin/'
     | '/donor/'
     | '/impact-stories/'
     | '/opportunities/'
+    | '/receiver/'
+    | '/account/projects/$projectId'
+    | '/donor/applications/$appId'
     | '/donor/opportunities/$oppId'
+    | '/receiver/apply/$oppId'
+    | '/receiver/opportunities/$oppId'
+    | '/account/projects/'
+    | '/donor/applications/'
     | '/donor/opportunities/'
+    | '/receiver/opportunities/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/account'
-    | '/admin'
     | '/forgot-password'
     | '/how-it-works'
     | '/login'
     | '/privacy'
-    | '/receiver'
     | '/register'
     | '/terms'
+    | '/account/help'
+    | '/account/notifications'
+    | '/account/profile'
+    | '/account/reports'
+    | '/account/settings'
+    | '/admin/audit'
+    | '/admin/documents'
+    | '/admin/donors'
+    | '/admin/help'
+    | '/admin/opportunities'
+    | '/admin/receivers'
+    | '/admin/stories'
+    | '/admin/users'
+    | '/donor/opportunity-form'
+    | '/donor/receivers'
     | '/impact-stories/$storyId'
     | '/opportunities/$oppId'
+    | '/receiver/applications'
+    | '/receiver/documents'
+    | '/receiver/expenses'
+    | '/receiver/milestones'
+    | '/receiver/recommended'
+    | '/admin'
     | '/donor'
     | '/impact-stories'
     | '/opportunities'
+    | '/receiver'
+    | '/account/projects/$projectId'
+    | '/donor/applications/$appId'
     | '/donor/opportunities/$oppId'
+    | '/receiver/apply/$oppId'
+    | '/receiver/opportunities/$oppId'
+    | '/account/projects'
+    | '/donor/applications'
     | '/donor/opportunities'
+    | '/receiver/opportunities'
   id:
     | '__root__'
     | '/'
@@ -244,26 +562,55 @@ export interface FileRouteTypes {
     | '/receiver'
     | '/register'
     | '/terms'
+    | '/account/help'
+    | '/account/notifications'
+    | '/account/profile'
+    | '/account/reports'
+    | '/account/settings'
+    | '/admin/audit'
+    | '/admin/documents'
+    | '/admin/donors'
+    | '/admin/help'
+    | '/admin/opportunities'
+    | '/admin/receivers'
+    | '/admin/stories'
+    | '/admin/users'
+    | '/donor/opportunity-form'
+    | '/donor/receivers'
     | '/impact-stories/$storyId'
     | '/opportunities/$oppId'
+    | '/receiver/applications'
+    | '/receiver/documents'
+    | '/receiver/expenses'
+    | '/receiver/milestones'
+    | '/receiver/recommended'
+    | '/admin/'
     | '/donor/'
     | '/impact-stories/'
     | '/opportunities/'
+    | '/receiver/'
+    | '/account/projects/$projectId'
+    | '/donor/applications/$appId'
     | '/donor/opportunities/$oppId'
+    | '/receiver/apply/$oppId'
+    | '/receiver/opportunities/$oppId'
+    | '/account/projects/'
+    | '/donor/applications/'
     | '/donor/opportunities/'
+    | '/receiver/opportunities/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AccountRoute: typeof AccountRoute
-  AdminRoute: typeof AdminRoute
+  AccountRoute: typeof AccountRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
   DonorRoute: typeof DonorRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   HowItWorksRoute: typeof HowItWorksRoute
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
-  ReceiverRoute: typeof ReceiverRoute
+  ReceiverRoute: typeof ReceiverRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   TermsRoute: typeof TermsRoute
   ImpactStoriesStoryIdRoute: typeof ImpactStoriesStoryIdRoute
@@ -358,11 +705,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/help': {
+      id: '/account/help'
+      path: '/help'
+      fullPath: '/account/help'
+      preLoaderRoute: typeof AccountHelpRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/notifications': {
+      id: '/account/notifications'
+      path: '/notifications'
+      fullPath: '/account/notifications'
+      preLoaderRoute: typeof AccountNotificationsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/profile': {
+      id: '/account/profile'
+      path: '/profile'
+      fullPath: '/account/profile'
+      preLoaderRoute: typeof AccountProfileRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/reports': {
+      id: '/account/reports'
+      path: '/reports'
+      fullPath: '/account/reports'
+      preLoaderRoute: typeof AccountReportsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/settings': {
+      id: '/account/settings'
+      path: '/settings'
+      fullPath: '/account/settings'
+      preLoaderRoute: typeof AccountSettingsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/audit': {
+      id: '/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/documents': {
+      id: '/admin/documents'
+      path: '/documents'
+      fullPath: '/admin/documents'
+      preLoaderRoute: typeof AdminDocumentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/donors': {
+      id: '/admin/donors'
+      path: '/donors'
+      fullPath: '/admin/donors'
+      preLoaderRoute: typeof AdminDonorsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/help': {
+      id: '/admin/help'
+      path: '/help'
+      fullPath: '/admin/help'
+      preLoaderRoute: typeof AdminHelpRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/opportunities': {
+      id: '/admin/opportunities'
+      path: '/opportunities'
+      fullPath: '/admin/opportunities'
+      preLoaderRoute: typeof AdminOpportunitiesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/receivers': {
+      id: '/admin/receivers'
+      path: '/receivers'
+      fullPath: '/admin/receivers'
+      preLoaderRoute: typeof AdminReceiversRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/stories': {
+      id: '/admin/stories'
+      path: '/stories'
+      fullPath: '/admin/stories'
+      preLoaderRoute: typeof AdminStoriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/donor/': {
       id: '/donor/'
       path: '/'
       fullPath: '/donor/'
       preLoaderRoute: typeof DonorIndexRouteImport
+      parentRoute: typeof DonorRoute
+    }
+    '/donor/opportunity-form': {
+      id: '/donor/opportunity-form'
+      path: '/opportunity-form'
+      fullPath: '/donor/opportunity-form'
+      preLoaderRoute: typeof DonorOpportunityFormRouteImport
+      parentRoute: typeof DonorRoute
+    }
+    '/donor/receivers': {
+      id: '/donor/receivers'
+      path: '/receivers'
+      fullPath: '/donor/receivers'
+      preLoaderRoute: typeof DonorReceiversRouteImport
       parentRoute: typeof DonorRoute
     }
     '/impact-stories/': {
@@ -393,6 +852,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpportunitiesOppIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/receiver/': {
+      id: '/receiver/'
+      path: '/'
+      fullPath: '/receiver/'
+      preLoaderRoute: typeof ReceiverIndexRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/receiver/applications': {
+      id: '/receiver/applications'
+      path: '/applications'
+      fullPath: '/receiver/applications'
+      preLoaderRoute: typeof ReceiverApplicationsRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/receiver/documents': {
+      id: '/receiver/documents'
+      path: '/documents'
+      fullPath: '/receiver/documents'
+      preLoaderRoute: typeof ReceiverDocumentsRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/receiver/expenses': {
+      id: '/receiver/expenses'
+      path: '/expenses'
+      fullPath: '/receiver/expenses'
+      preLoaderRoute: typeof ReceiverExpensesRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/receiver/milestones': {
+      id: '/receiver/milestones'
+      path: '/milestones'
+      fullPath: '/receiver/milestones'
+      preLoaderRoute: typeof ReceiverMilestonesRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/receiver/recommended': {
+      id: '/receiver/recommended'
+      path: '/recommended'
+      fullPath: '/receiver/recommended'
+      preLoaderRoute: typeof ReceiverRecommendedRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/account/projects/': {
+      id: '/account/projects/'
+      path: '/projects'
+      fullPath: '/account/projects/'
+      preLoaderRoute: typeof AccountProjectsIndexRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/projects/$projectId': {
+      id: '/account/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/account/projects/$projectId'
+      preLoaderRoute: typeof AccountProjectsProjectIdRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/donor/applications/': {
+      id: '/donor/applications/'
+      path: '/applications'
+      fullPath: '/donor/applications/'
+      preLoaderRoute: typeof DonorApplicationsIndexRouteImport
+      parentRoute: typeof DonorRoute
+    }
+    '/donor/applications/$appId': {
+      id: '/donor/applications/$appId'
+      path: '/applications/$appId'
+      fullPath: '/donor/applications/$appId'
+      preLoaderRoute: typeof DonorApplicationsAppIdRouteImport
+      parentRoute: typeof DonorRoute
+    }
     '/donor/opportunities/': {
       id: '/donor/opportunities/'
       path: '/opportunities'
@@ -407,34 +936,140 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonorOpportunitiesOppIdRouteImport
       parentRoute: typeof DonorRoute
     }
+    '/receiver/apply/$oppId': {
+      id: '/receiver/apply/$oppId'
+      path: '/apply/$oppId'
+      fullPath: '/receiver/apply/$oppId'
+      preLoaderRoute: typeof ReceiverApplyOppIdRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/receiver/opportunities/': {
+      id: '/receiver/opportunities/'
+      path: '/opportunities'
+      fullPath: '/receiver/opportunities/'
+      preLoaderRoute: typeof ReceiverOpportunitiesIndexRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
+    '/receiver/opportunities/$oppId': {
+      id: '/receiver/opportunities/$oppId'
+      path: '/opportunities/$oppId'
+      fullPath: '/receiver/opportunities/$oppId'
+      preLoaderRoute: typeof ReceiverOpportunitiesOppIdRouteImport
+      parentRoute: typeof ReceiverRoute
+    }
   }
 }
 
+interface AccountRouteChildren {
+  AccountHelpRoute: typeof AccountHelpRoute
+  AccountNotificationsRoute: typeof AccountNotificationsRoute
+  AccountProfileRoute: typeof AccountProfileRoute
+  AccountReportsRoute: typeof AccountReportsRoute
+  AccountSettingsRoute: typeof AccountSettingsRoute
+  AccountProjectsProjectIdRoute: typeof AccountProjectsProjectIdRoute
+  AccountProjectsIndexRoute: typeof AccountProjectsIndexRoute
+}
+
+const AccountRouteChildren: AccountRouteChildren = {
+  AccountHelpRoute: AccountHelpRoute,
+  AccountNotificationsRoute: AccountNotificationsRoute,
+  AccountProfileRoute: AccountProfileRoute,
+  AccountReportsRoute: AccountReportsRoute,
+  AccountSettingsRoute: AccountSettingsRoute,
+  AccountProjectsProjectIdRoute: AccountProjectsProjectIdRoute,
+  AccountProjectsIndexRoute: AccountProjectsIndexRoute,
+}
+
+const AccountRouteWithChildren =
+  AccountRoute._addFileChildren(AccountRouteChildren)
+
+interface AdminRouteChildren {
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminDocumentsRoute: typeof AdminDocumentsRoute
+  AdminDonorsRoute: typeof AdminDonorsRoute
+  AdminHelpRoute: typeof AdminHelpRoute
+  AdminOpportunitiesRoute: typeof AdminOpportunitiesRoute
+  AdminReceiversRoute: typeof AdminReceiversRoute
+  AdminStoriesRoute: typeof AdminStoriesRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAuditRoute: AdminAuditRoute,
+  AdminDocumentsRoute: AdminDocumentsRoute,
+  AdminDonorsRoute: AdminDonorsRoute,
+  AdminHelpRoute: AdminHelpRoute,
+  AdminOpportunitiesRoute: AdminOpportunitiesRoute,
+  AdminReceiversRoute: AdminReceiversRoute,
+  AdminStoriesRoute: AdminStoriesRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface DonorRouteChildren {
+  DonorOpportunityFormRoute: typeof DonorOpportunityFormRoute
+  DonorReceiversRoute: typeof DonorReceiversRoute
   DonorIndexRoute: typeof DonorIndexRoute
+  DonorApplicationsAppIdRoute: typeof DonorApplicationsAppIdRoute
   DonorOpportunitiesOppIdRoute: typeof DonorOpportunitiesOppIdRoute
+  DonorApplicationsIndexRoute: typeof DonorApplicationsIndexRoute
   DonorOpportunitiesIndexRoute: typeof DonorOpportunitiesIndexRoute
 }
 
 const DonorRouteChildren: DonorRouteChildren = {
+  DonorOpportunityFormRoute: DonorOpportunityFormRoute,
+  DonorReceiversRoute: DonorReceiversRoute,
   DonorIndexRoute: DonorIndexRoute,
+  DonorApplicationsAppIdRoute: DonorApplicationsAppIdRoute,
   DonorOpportunitiesOppIdRoute: DonorOpportunitiesOppIdRoute,
+  DonorApplicationsIndexRoute: DonorApplicationsIndexRoute,
   DonorOpportunitiesIndexRoute: DonorOpportunitiesIndexRoute,
 }
 
 const DonorRouteWithChildren = DonorRoute._addFileChildren(DonorRouteChildren)
 
+interface ReceiverRouteChildren {
+  ReceiverApplicationsRoute: typeof ReceiverApplicationsRoute
+  ReceiverDocumentsRoute: typeof ReceiverDocumentsRoute
+  ReceiverExpensesRoute: typeof ReceiverExpensesRoute
+  ReceiverMilestonesRoute: typeof ReceiverMilestonesRoute
+  ReceiverRecommendedRoute: typeof ReceiverRecommendedRoute
+  ReceiverIndexRoute: typeof ReceiverIndexRoute
+  ReceiverApplyOppIdRoute: typeof ReceiverApplyOppIdRoute
+  ReceiverOpportunitiesOppIdRoute: typeof ReceiverOpportunitiesOppIdRoute
+  ReceiverOpportunitiesIndexRoute: typeof ReceiverOpportunitiesIndexRoute
+}
+
+const ReceiverRouteChildren: ReceiverRouteChildren = {
+  ReceiverApplicationsRoute: ReceiverApplicationsRoute,
+  ReceiverDocumentsRoute: ReceiverDocumentsRoute,
+  ReceiverExpensesRoute: ReceiverExpensesRoute,
+  ReceiverMilestonesRoute: ReceiverMilestonesRoute,
+  ReceiverRecommendedRoute: ReceiverRecommendedRoute,
+  ReceiverIndexRoute: ReceiverIndexRoute,
+  ReceiverApplyOppIdRoute: ReceiverApplyOppIdRoute,
+  ReceiverOpportunitiesOppIdRoute: ReceiverOpportunitiesOppIdRoute,
+  ReceiverOpportunitiesIndexRoute: ReceiverOpportunitiesIndexRoute,
+}
+
+const ReceiverRouteWithChildren = ReceiverRoute._addFileChildren(
+  ReceiverRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AccountRoute: AccountRoute,
-  AdminRoute: AdminRoute,
+  AccountRoute: AccountRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
   DonorRoute: DonorRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
   HowItWorksRoute: HowItWorksRoute,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
-  ReceiverRoute: ReceiverRoute,
+  ReceiverRoute: ReceiverRouteWithChildren,
   RegisterRoute: RegisterRoute,
   TermsRoute: TermsRoute,
   ImpactStoriesStoryIdRoute: ImpactStoriesStoryIdRoute,
