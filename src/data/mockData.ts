@@ -14,7 +14,7 @@ import type {
 // ALL DATA BELOW IS FICTIONAL and created for a college project demonstration.
 // KBX, Bambhori, is an illustrative donor only - not an official partner or sponsor.
 
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 const donor = (
   id: string,
@@ -243,7 +243,7 @@ const users: User[] = [
       email: o.email,
       role: o.kind,
       orgId: o.id,
-      status: "Active",
+      status: o.id === "r10" ? "Pending" : "Active",
       registeredAt: o.registeredAt,
     }),
   ),
@@ -319,9 +319,13 @@ const documents: DocRecord[] = [
 ];
 
 const opp = (
-  o: Omit<Opportunity, "district" | "moderation" | "location"> & { location?: string },
+  o: Omit<Opportunity, "district" | "moderation" | "location" | "beneficiaries"> & {
+    location?: string;
+    beneficiaries?: number;
+  },
 ): Opportunity => ({
   district: "Jalgaon",
+  beneficiaries: 500,
   moderation: "Approved",
   location: `${o.taluka} taluka, Jalgaon`,
   ...o,
@@ -743,9 +747,9 @@ function rawSeed(): DB {
       { id: "n9", to: "admin", title: "Impact story waiting for moderation", body: "Tailoring skills open new doors in Chalisgaon.", link: { kind: "admin-stories" }, read: false, at: "2026-12-18T09:10:00" },
     ],
     tickets: [
-      { id: "t1", orgId: "r1", subject: "Which documents does a school need?", category: "Documents", description: "We are a government school. Do we need 12A or 80G to apply for the computer lab opportunity?", related: "School Recognition Certificate", status: "Open", responses: [], createdAt: "2026-12-13" },
-      { id: "t2", orgId: "r8", subject: "PAN upload keeps showing unclear", category: "Documents", description: "We uploaded our PAN but it is marked unclear. What should we change?", related: "PAN", status: "In Progress", responses: [{ by: "Portal Admin", text: "Please scan the full card on a flat surface so that all four corners are visible.", at: "2026-12-19" }], createdAt: "2026-12-18" },
-      { id: "t3", orgId: "r4", subject: "How to submit final report", category: "Projects", description: "Where do we upload the final impact report?", related: "Kasoda Green Belt and Bund Repair", status: "Resolved", responses: [{ by: "Portal Admin", text: "Open My Projects, choose the project and use the Final report tab.", at: "2026-11-10" }], createdAt: "2026-11-09" },
+      { id: "t1", orgId: "r1", subject: "Which documents does a school need?", category: "Documents", description: "We are a government school. Do we need 12A or 80G to apply for the computer lab opportunity?", related: "School Recognition Certificate", priority: "Medium", status: "Open", responses: [], createdAt: "2026-12-13" },
+      { id: "t2", orgId: "r8", subject: "PAN upload keeps showing unclear", category: "Documents", description: "We uploaded our PAN but it is marked unclear. What should we change?", related: "PAN", priority: "High", status: "In Progress", responses: [{ by: "Portal Admin", text: "Please scan the full card on a flat surface so that all four corners are visible.", at: "2026-12-19" }], createdAt: "2026-12-18" },
+      { id: "t3", orgId: "r4", subject: "How to submit final report", category: "Projects", description: "Where do we upload the final impact report?", related: "Kasoda Green Belt and Bund Repair", priority: "Low", status: "Resolved", responses: [{ by: "Portal Admin", text: "Open My Projects, choose the project and use the Final report tab.", at: "2026-11-10" }], createdAt: "2026-11-09" },
     ],
     stories: [
       { id: "s1", title: "Green belt brings water back to Kasoda wells", image: "trees", orgName: "Harit Khandesh Paryavaran Mandal", sector: "Environment", location: "Kasoda, Erandol", description: "Villagers planted 5,000 native saplings and repaired two old bunds before the monsoon. Volunteers took turns watering and guarding the young trees.", impact: "84% of the saplings survived and nearby wells held water for longer after the rains.", beneficiaries: 1150, status: "Approved", sensitive: false, createdAt: "2026-11-20" },
@@ -754,11 +758,11 @@ function rawSeed(): DB {
       { id: "s4", title: "Tailoring skills open new doors in Chalisgaon", image: "skills", orgName: "Kaushalya Yuva Prashikshan Kendra", sector: "Women Empowerment", location: "Chalisgaon", description: "Women trained in garment finishing are preparing to take larger orders from local shops.", impact: "60 women enrolled for the first two batches.", beneficiaries: 60, status: "Pending", sensitive: false, createdAt: "2026-12-18" },
     ],
     audit: [
-      { id: "au1", actor: "Portal Admin (admin)", action: "Document verified", target: "PAN - Gramin Shasakiya Madhyamik Vidyalaya, Mhasawad", reason: "Details match the registration form.", at: "2026-12-14T15:00:00" },
-      { id: "au2", actor: "Portal Admin (admin)", action: "Correction requested", target: "PAN - Digital Gram Foundation", reason: "The PAN number is cut off at the edge of the scan.", at: "2026-12-18T10:20:00" },
-      { id: "au3", actor: "Meera Kulkarni (donor)", action: "Application approved", target: "Paldhi Clean Water and Sanitation Block", reason: "Strong community contribution and all verification checks complete.", at: "2026-11-05T12:00:00" },
-      { id: "au4", actor: "Meera Kulkarni (donor)", action: "Application rejected", target: "Shendurni Community Toilets", reason: "Project location is outside the opportunity's focus taluka and budget is too high.", at: "2026-11-06T12:30:00" },
-      { id: "au5", actor: "Sunita Patil (donor)", action: "Application approved", target: "Kaushalya Garment Finishing Unit", reason: "Experienced training team and verified documents.", at: "2026-12-10T16:00:00" },
+      { id: "au1", actor: "Portal Admin (admin)", userId: "u-admin", role: "admin", action: "Document verified", target: "PAN - Gramin Shasakiya Madhyamik Vidyalaya, Mhasawad", reason: "Details match the registration form.", at: "2026-12-14T15:00:00" },
+      { id: "au2", actor: "Portal Admin (admin)", userId: "u-admin", role: "admin", action: "Correction requested", target: "PAN - Digital Gram Foundation", reason: "The PAN number is cut off at the edge of the scan.", at: "2026-12-18T10:20:00" },
+      { id: "au3", actor: "Meera Kulkarni (donor)", userId: "u-d1", role: "donor", action: "Application approved", target: "Paldhi Clean Water and Sanitation Block", reason: "Strong community contribution and all verification checks complete.", at: "2026-11-05T12:00:00" },
+      { id: "au4", actor: "Meera Kulkarni (donor)", userId: "u-d1", role: "donor", action: "Application rejected", target: "Shendurni Community Toilets", reason: "Project location is outside the opportunity's focus taluka and budget is too high.", at: "2026-11-06T12:30:00" },
+      { id: "au5", actor: "Sunita Patil (donor)", userId: "u-d3", role: "donor", action: "Application approved", target: "Kaushalya Garment Finishing Unit", reason: "Experienced training team and verified documents.", at: "2026-12-10T16:00:00" },
     ],
   };
 }

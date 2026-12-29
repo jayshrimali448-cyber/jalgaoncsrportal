@@ -31,7 +31,7 @@ export function notify(d: DB, to: string, title: string, body: string, link: Not
   d.notifications.push({ id: uid("n"), to, title, body, link, read: false, at: now() });
 }
 export function audit(d: DB, actor: User, action: string, target: string, reason: string) {
-  d.audit.push({ id: uid("au"), actor: actorLabel(actor), action, target, reason, at: now() });
+  d.audit.push({ id: uid("au"), actor: actorLabel(actor), userId: actor.id, role: actor.role, action, target, reason, at: now() });
 }
 
 export function registerOrg(d: DB, org: Omit<Org, "id" | "registeredAt">): User {
@@ -43,12 +43,16 @@ export function registerOrg(d: DB, org: Omit<Org, "id" | "registeredAt">): User 
     email: org.email,
     role: org.kind,
     orgId: id,
-    status: "Active",
+    status: "Pending",
     registeredAt: todayISO(),
   };
   d.users.push(user);
+  audit(d, user, "User registered", org.name, "Waiting for admin approval");
+  notify(d, id, "Welcome to the portal", "Your registration is saved. The admin will review your account.", {
+    kind: "help",
+  });
   notify(d, "admin", "New registration", `${org.name} registered as a ${org.kind}.`, {
-    kind: "admin-documents",
+    kind: "admin-users",
   });
   return user;
 }
@@ -86,7 +90,7 @@ export function saveOpportunity(
 }
 
 function announceOpportunity(d: DB, opp: Opportunity) {
-  notify(d, "admin", "Opportunity waiting for moderation", opp.title, { kind: "admin-documents" });
+  notify(d, "admin", "Opportunity waiting for moderation", opp.title, { kind: "admin-opportunities" });
   for (const o of d.orgs)
     if (o.kind === "receiver" && o.sectors.includes(opp.sector))
       notify(d, o.id, "New CSR opportunity published", `${opp.title} is open for applications.`, {
@@ -483,7 +487,7 @@ export function acknowledgeReport(d: DB, actor: User, projectId: string): Result
 export function createTicket(
   d: DB,
   actor: User,
-  input: { subject: string; category: string; description: string; related: string },
+  input: { subject: string; category: string; description: string; related: string; priority: "Low" | "Medium" | "High" },
 ) {
   d.tickets.push({
     ...input,
@@ -539,12 +543,30 @@ export function moderateStory(
   return { ok: true };
 }
 
-export function toggleUser(d: DB, actor: User, userId: string): Result {
+export function setUserStatus(
+  d: DB,
+  actor: User,
+  userId: string,
+  status: User["status"],
+  reason: string,
+): Result {
   const u = d.users.find((x) => x.id === userId);
   if (!u || actor.role !== "admin") return { ok: false, error: "Not allowed." };
   if (u.role === "admin") return { ok: false, error: "The demo admin account stays active." };
-  u.status = u.status === "Active" ? "Inactive" : "Active";
-  audit(d, actor, `Account ${u.status === "Active" ? "activated" : "deactivated"}`, u.email, "");
+  if (status === "Rejected" && !reason.trim())
+    return { ok: false, error: "A reason is required to reject an account." };
+  const was = u.status;
+  u.status = status;
+  const action =
+    status === "Rejected"
+      ? "Account rejected"
+      : status === "Inactive"
+        ? "Account deactivated"
+        : was === "Pending"
+          ? "Account approved"
+          : "Account activated";
+  audit(d, actor, action, u.email, reason);
+  notify(d, u.orgId, action, reason || "Your account status changed.", { kind: "help" });
   return { ok: true };
 }
 
@@ -555,5 +577,6 @@ export function updateOrg(d: DB, actor: User, orgId: string, patch: Partial<Org>
   Object.assign(o, patch);
   const u = d.users.find((x) => x.orgId === orgId);
   if (u && patch.contactPerson) u.name = patch.contactPerson;
+  audit(d, actor, "Profile updated", o.name, "");
   return { ok: true };
 }

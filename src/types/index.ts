@@ -7,6 +7,7 @@ export const SECTORS = [
   "Education",
   "Healthcare",
   "Rural Development",
+  "Agriculture",
   "Environment",
   "Skill Development",
   "Women Empowerment",
@@ -96,7 +97,7 @@ export interface User {
   email: string;
   role: Role;
   orgId: string;
-  status: "Active" | "Inactive";
+  status: "Active" | "Inactive" | "Pending" | "Rejected";
   registeredAt: string;
 }
 
@@ -153,6 +154,7 @@ export interface Opportunity {
   eligibleOrgTypes: OrgType[];
   requiredDocs: string[];
   outcomes: string;
+  beneficiaries: number;
   status: OppStatus;
   moderation: "Pending" | "Approved" | "Flagged";
   moderationNote?: string | undefined;
@@ -244,7 +246,9 @@ export type NotifLink =
   | { kind: "opportunity"; id: string }
   | { kind: "help" }
   | { kind: "admin-help" }
-  | { kind: "admin-stories" };
+  | { kind: "admin-stories" }
+  | { kind: "admin-users" }
+  | { kind: "admin-opportunities" };
 
 export interface Notification {
   id: string;
@@ -263,6 +267,7 @@ export interface Ticket {
   category: string;
   description: string;
   related: string;
+  priority: "Low" | "Medium" | "High";
   status: TicketStatus;
   responses: { by: string; text: string; at: string }[];
   createdAt: string;
@@ -286,6 +291,8 @@ export interface Story {
 export interface AuditEvent {
   id: string;
   actor: string;
+  userId: string;
+  role: Role;
   action: string;
   target: string;
   reason: string;

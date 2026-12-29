@@ -125,7 +125,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const u = dbRef.current.users.find(
           (x) => x.email.toLowerCase() === email.trim().toLowerCase(),
         );
-        if (!u || u.status !== "Active") return null;
+        if (!u || u.status === "Inactive" || u.status === "Rejected") return null;
         startSession(u, remember);
         return u;
       },

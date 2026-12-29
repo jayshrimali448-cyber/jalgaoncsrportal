@@ -11,13 +11,23 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DonorRouteImport } from './routes/donor'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReceiverRouteImport } from './routes/receiver'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as DonorIndexRouteImport } from './routes/donor.index'
 import { Route as ImpactStoriesIndexRouteImport } from './routes/impact-stories.index'
 import { Route as ImpactStoriesStoryIdRouteImport } from './routes/impact-stories.$storyId'
 import { Route as OpportunitiesIndexRouteImport } from './routes/opportunities.index'
 import { Route as OpportunitiesOppIdRouteImport } from './routes/opportunities.$oppId'
+import { Route as DonorOpportunitiesIndexRouteImport } from './routes/donor.opportunities.index'
+import { Route as DonorOpportunitiesOppIdRouteImport } from './routes/donor.opportunities.$oppId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,9 +39,34 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonorRoute = DonorRouteImport.update({
+  id: '/donor',
+  path: '/donor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -39,10 +74,25 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReceiverRoute = ReceiverRouteImport.update({
+  id: '/receiver',
+  path: '/receiver',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DonorIndexRoute = DonorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DonorRoute,
 } as any)
 const ImpactStoriesIndexRoute = ImpactStoriesIndexRouteImport.update({
   id: '/impact-stories/',
@@ -64,82 +114,157 @@ const OpportunitiesOppIdRoute = OpportunitiesOppIdRouteImport.update({
   path: '/opportunities/$oppId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DonorOpportunitiesIndexRoute = DonorOpportunitiesIndexRouteImport.update({
+  id: '/opportunities/',
+  path: '/opportunities/',
+  getParentRoute: () => DonorRoute,
+} as any)
+const DonorOpportunitiesOppIdRoute = DonorOpportunitiesOppIdRouteImport.update({
+  id: '/opportunities/$oppId',
+  path: '/opportunities/$oppId',
+  getParentRoute: () => DonorRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/donor': typeof DonorRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/receiver': typeof ReceiverRoute
+  '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
   '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/donor/': typeof DonorIndexRoute
   '/impact-stories/': typeof ImpactStoriesIndexRoute
   '/opportunities/': typeof OpportunitiesIndexRoute
+  '/donor/opportunities/$oppId': typeof DonorOpportunitiesOppIdRoute
+  '/donor/opportunities/': typeof DonorOpportunitiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/receiver': typeof ReceiverRoute
+  '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
   '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/donor': typeof DonorIndexRoute
   '/impact-stories': typeof ImpactStoriesIndexRoute
   '/opportunities': typeof OpportunitiesIndexRoute
+  '/donor/opportunities/$oppId': typeof DonorOpportunitiesOppIdRoute
+  '/donor/opportunities': typeof DonorOpportunitiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/donor': typeof DonorRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/receiver': typeof ReceiverRoute
+  '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/impact-stories/$storyId': typeof ImpactStoriesStoryIdRoute
   '/opportunities/$oppId': typeof OpportunitiesOppIdRoute
+  '/donor/': typeof DonorIndexRoute
   '/impact-stories/': typeof ImpactStoriesIndexRoute
   '/opportunities/': typeof OpportunitiesIndexRoute
+  '/donor/opportunities/$oppId': typeof DonorOpportunitiesOppIdRoute
+  '/donor/opportunities/': typeof DonorOpportunitiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/account'
+    | '/admin'
+    | '/donor'
+    | '/forgot-password'
     | '/how-it-works'
+    | '/login'
     | '/privacy'
+    | '/receiver'
+    | '/register'
     | '/terms'
     | '/impact-stories/$storyId'
     | '/opportunities/$oppId'
+    | '/donor/'
     | '/impact-stories/'
     | '/opportunities/'
+    | '/donor/opportunities/$oppId'
+    | '/donor/opportunities/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/account'
+    | '/admin'
+    | '/forgot-password'
     | '/how-it-works'
+    | '/login'
     | '/privacy'
+    | '/receiver'
+    | '/register'
     | '/terms'
     | '/impact-stories/$storyId'
     | '/opportunities/$oppId'
+    | '/donor'
     | '/impact-stories'
     | '/opportunities'
+    | '/donor/opportunities/$oppId'
+    | '/donor/opportunities'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/account'
+    | '/admin'
+    | '/donor'
+    | '/forgot-password'
     | '/how-it-works'
+    | '/login'
     | '/privacy'
+    | '/receiver'
+    | '/register'
     | '/terms'
     | '/impact-stories/$storyId'
     | '/opportunities/$oppId'
+    | '/donor/'
     | '/impact-stories/'
     | '/opportunities/'
+    | '/donor/opportunities/$oppId'
+    | '/donor/opportunities/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRoute
+  AdminRoute: typeof AdminRoute
+  DonorRoute: typeof DonorRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReceiverRoute: typeof ReceiverRoute
+  RegisterRoute: typeof RegisterRoute
   TermsRoute: typeof TermsRoute
   ImpactStoriesStoryIdRoute: typeof ImpactStoriesStoryIdRoute
   OpportunitiesOppIdRoute: typeof OpportunitiesOppIdRoute
@@ -163,11 +288,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donor': {
+      id: '/donor'
+      path: '/donor'
+      fullPath: '/donor'
+      preLoaderRoute: typeof DonorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-it-works': {
       id: '/how-it-works'
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -177,12 +337,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/receiver': {
+      id: '/receiver'
+      path: '/receiver'
+      fullPath: '/receiver'
+      preLoaderRoute: typeof ReceiverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/donor/': {
+      id: '/donor/'
+      path: '/'
+      fullPath: '/donor/'
+      preLoaderRoute: typeof DonorIndexRouteImport
+      parentRoute: typeof DonorRoute
     }
     '/impact-stories/': {
       id: '/impact-stories/'
@@ -212,14 +393,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpportunitiesOppIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/donor/opportunities/': {
+      id: '/donor/opportunities/'
+      path: '/opportunities'
+      fullPath: '/donor/opportunities/'
+      preLoaderRoute: typeof DonorOpportunitiesIndexRouteImport
+      parentRoute: typeof DonorRoute
+    }
+    '/donor/opportunities/$oppId': {
+      id: '/donor/opportunities/$oppId'
+      path: '/opportunities/$oppId'
+      fullPath: '/donor/opportunities/$oppId'
+      preLoaderRoute: typeof DonorOpportunitiesOppIdRouteImport
+      parentRoute: typeof DonorRoute
+    }
   }
 }
+
+interface DonorRouteChildren {
+  DonorIndexRoute: typeof DonorIndexRoute
+  DonorOpportunitiesOppIdRoute: typeof DonorOpportunitiesOppIdRoute
+  DonorOpportunitiesIndexRoute: typeof DonorOpportunitiesIndexRoute
+}
+
+const DonorRouteChildren: DonorRouteChildren = {
+  DonorIndexRoute: DonorIndexRoute,
+  DonorOpportunitiesOppIdRoute: DonorOpportunitiesOppIdRoute,
+  DonorOpportunitiesIndexRoute: DonorOpportunitiesIndexRoute,
+}
+
+const DonorRouteWithChildren = DonorRoute._addFileChildren(DonorRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccountRoute: AccountRoute,
+  AdminRoute: AdminRoute,
+  DonorRoute: DonorRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   HowItWorksRoute: HowItWorksRoute,
+  LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
+  ReceiverRoute: ReceiverRoute,
+  RegisterRoute: RegisterRoute,
   TermsRoute: TermsRoute,
   ImpactStoriesStoryIdRoute: ImpactStoriesStoryIdRoute,
   OpportunitiesOppIdRoute: OpportunitiesOppIdRoute,

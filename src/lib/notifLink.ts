@@ -26,6 +26,10 @@ export function openNotifLink(navigate: ReturnType<typeof useNavigate>, link: No
       return navigate({ to: "/admin/help" });
     case "admin-stories":
       return navigate({ to: "/admin/stories" });
+    case "admin-users":
+      return navigate({ to: "/admin/users" });
+    case "admin-opportunities":
+      return navigate({ to: "/admin/opportunities" });
   }
 }
 
